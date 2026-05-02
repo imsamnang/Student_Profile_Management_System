@@ -55,4 +55,4 @@
     </div>
 </header>
 
-<script type="application/json" id="branch-switcher-data">@json($branchSwitcherPayload)</script>
+

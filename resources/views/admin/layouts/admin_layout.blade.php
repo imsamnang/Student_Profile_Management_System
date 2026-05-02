@@ -1,6 +1,22 @@
 @include('admin.layouts.admin_partials.head')
 
+@php
+    use App\Support\BranchContext;
+    $spmsBranches = BranchContext::availableBranches();
+    $spmsBranchSwitcherPayload = [
+        'branches'  => $spmsBranches->map(function ($b) {
+            return [
+                'id'      => $b->id,
+                'code'    => $b->code,
+                'name_kh' => $b->name_kh,
+                'name_en' => $b->name_en,
+            ];
+        })->values(),
+        'active_id' => BranchContext::id(),
+    ];
+@endphp
 <body class="locale-{{ app()->getLocale() }}">
+<script type="application/json" id="branch-switcher-data">@json($spmsBranchSwitcherPayload)</script>
 <div id="app">
     <!--start wrapper-->
     <div class="wrapper">
