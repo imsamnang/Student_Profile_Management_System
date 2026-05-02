@@ -119,6 +119,7 @@ abstract class BaseCrudController extends Controller
         $data = $request->validate($this->rules());
 
         $data = $this->processUploads($request, $data);
+        $data = $this->dropEmptyOptionalValues($data, $request);
 
         $record = $this->model::create($this->beforeStore($data, $request));
 
@@ -147,6 +148,7 @@ abstract class BaseCrudController extends Controller
         $record = $this->model::findOrFail($id);
         $data = $request->validate($this->rules($record));
         $data = $this->processUploads($request, $data, $record);
+        $data = $this->dropEmptyOptionalValues($data, $request);
 
         $record->update($this->beforeUpdate($data, $record, $request));
         $this->afterUpdate($record, $request);
@@ -201,6 +203,37 @@ abstract class BaseCrudController extends Controller
     protected function uploadFolderForField(string $field): string
     {
         return Str::of($this->view)->after('admin.modules.')->replace('-', '_')->toString().'/'.$field;
+    }
+
+    /**
+     * Strip null/empty values for fields whose validation rules do not require them,
+     * so the database column default applies instead of an explicit NULL insert
+     * (which fails on NOT NULL columns like genders.sort_order).
+     */
+    protected function dropEmptyOptionalValues(array $data, Request $request): array
+    {
+        $rules = $this->rules();
+
+        foreach ($data as $key => $value) {
+            if ($value !== null && $value !== '') {
+                continue;
+            }
+
+            $fieldRules = $rules[$key] ?? [];
+            if (is_string($fieldRules)) {
+                $fieldRules = explode('|', $fieldRules);
+            }
+
+            $isRequired = collect($fieldRules)->contains(fn ($rule) => is_string($rule) && (
+                $rule === 'required' || str_starts_with($rule, 'required_')
+            ));
+
+            if (! $isRequired) {
+                unset($data[$key]);
+            }
+        }
+
+        return $data;
     }
 
     protected function beforeStore(array $data, Request $request): array
