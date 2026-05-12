@@ -1,0 +1,79 @@
+/*
+ * SITS School public-site stylesheet.
+ *
+ * Tailwind CSS v4 — CSS-first configuration via the @theme directive.
+ * No tailwind.config.js needed. See https://tailwindcss.com/docs/upgrade-guide
+ */
+
+@import "tailwindcss";
+
+/* --- Theme tokens (school brand) ---------------------------------------- */
+@theme {
+    /* Brand palette — deep indigo + warm gold (Khmer-flag inspired blue/red mix). */
+    --color-brand-50:  oklch(0.971 0.014 254);
+    --color-brand-100: oklch(0.933 0.034 254);
+    --color-brand-200: oklch(0.857 0.072 254);
+    --color-brand-300: oklch(0.760 0.118 254);
+    --color-brand-400: oklch(0.660 0.169 254);
+    --color-brand-500: oklch(0.564 0.207 263);
+    --color-brand-600: oklch(0.488 0.213 264);
+    --color-brand-700: oklch(0.418 0.197 264);
+    --color-brand-800: oklch(0.355 0.166 264);
+    --color-brand-900: oklch(0.297 0.135 263);
+    --color-brand-950: oklch(0.220 0.097 264);
+
+    --color-accent-50:  oklch(0.985 0.030 96);
+    --color-accent-100: oklch(0.956 0.062 95);
+    --color-accent-200: oklch(0.916 0.114 91);
+    --color-accent-300: oklch(0.860 0.155 88);
+    --color-accent-400: oklch(0.795 0.182 81);
+    --color-accent-500: oklch(0.740 0.180 71);
+    --color-accent-600: oklch(0.660 0.172 60);
+    --color-accent-700: oklch(0.560 0.156 52);
+    --color-accent-800: oklch(0.470 0.130 49);
+    --color-accent-900: oklch(0.400 0.110 48);
+
+    --font-sans: "Inter", "Noto Sans Khmer", ui-sans-serif, system-ui, sans-serif;
+    --font-khmer: "Noto Sans Khmer", "Khmer OS Battambang", "Hanuman", sans-serif;
+    --font-display: "Manrope", "Noto Sans Khmer", "Inter", sans-serif;
+}
+
+/* --- Global base -------------------------------------------------------- */
+html,
+body {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--color-brand-950);
+    background: #ffffff;
+}
+
+/* Boost Khmer rendering: when <html lang="kh"> use Khmer-friendly fonts and
+ * give a little extra line-height since Khmer combining marks need vertical
+ * breathing room. */
+html[lang="kh"] body,
+html[lang="kh"] .font-display {
+    font-family: var(--font-khmer);
+    line-height: 1.65;
+    letter-spacing: 0;
+}
+
+.font-display {
+    font-family: var(--font-display);
+}
+
+.font-khmer {
+    font-family: var(--font-khmer);
+}
+
+/* Route transition */
+.route-fade-enter-active,
+.route-fade-leave-active {
+    transition: opacity 0.18s ease;
+}
+.route-fade-enter-from,
+.route-fade-leave-to {
+    opacity: 0;
+}

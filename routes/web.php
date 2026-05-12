@@ -46,8 +46,6 @@ use App\Http\Controllers\BranchSwitchController;
 use App\Http\Controllers\LocaleController;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/admin');
-
 // Locale + branch-context routes (web middleware applies session).
 Route::post('/locale', [LocaleController::class, 'update'])->name('locale.update');
 Route::post('/branch/switch', [BranchSwitchController::class, 'update'])->name('branch.switch');
@@ -140,3 +138,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
     $crud('export-logs', ExportLogController::class);
     $crud('file-access-logs', FileAccessLogController::class);
 });
+
+// -----------------------------------------------------------------------------
+// School (public-facing) Vue 3 + Tailwind CSS 4 SPA. Mounted at the site root,
+// catches every non-admin, non-API path and lets Vue Router decide what to
+// render. Excludes prefixes that belong to other parts of the system.
+// -----------------------------------------------------------------------------
+Route::get('/{path?}', function () {
+    return view('school');
+})
+    ->where('path', '^(?!admin|api|locale|branch|build|storage|vendor|telescope|horizon|livewire|sanctum|_debugbar|_ignition).*$')
+    ->name('school');
